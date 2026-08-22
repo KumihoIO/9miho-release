@@ -1,0 +1,144 @@
+9MIHO FREE LOCAL USE LICENSE
+Version 1.0 — 3 August 2026
+
+Copyright (c) 2026 Kumiho. All rights reserved.
+
+IMPORTANT: READ THIS LICENSE BEFORE INSTALLING OR USING 9MIHO. BY
+INSTALLING, COPYING, OR USING THE SOFTWARE, YOU ACCEPT THESE TERMS. IF YOU
+DO NOT ACCEPT THEM, DO NOT INSTALL OR USE THE SOFTWARE.
+
+This license is intended to make the local, single-user edition of 9miho
+available at no charge, including for professional creative work, while
+reserving hosted, shared, redistributed, and derivative uses to Kumiho.
+
+1. DEFINITIONS
+
+"Kumiho" means the copyright holder identified above and its licensors.
+
+"Software" means the 9miho application, executable packages, source code,
+documentation, and associated files provided under this license.
+
+"Local Single-User Use" means operation on devices controlled by the
+licensee for interactive use by one natural person at a time. It does not
+include exposing the Software as a hosted, shared, multi-user, white-label,
+or managed service for another person or organization.
+
+"Output" means an image, video, audio file, text, workflow result, or other
+content produced by a user through the Software. It does not include the
+Software itself or a derivative of the Software.
+
+"Third-Party Component" means material identified by a separate copyright
+notice or license. Third-Party Components are governed by their respective
+licenses, not by this license.
+
+2. FREE LOCAL LICENSE GRANT
+
+Subject to these terms, Kumiho grants you a royalty-free, non-exclusive,
+non-transferable, non-sublicensable license to:
+
+  a. install and run the Software for Local Single-User Use;
+  b. use it for personal, educational, internal business, freelance, and
+     commercial creative production; and
+  c. make a reasonable number of backup copies solely for your own use.
+
+No subscription or license fee is required for the rights in this section.
+Each running installation must remain a Local Single-User Use. Team,
+collaboration, hosted, and cloud services may be offered under separate terms.
+
+3. OUTPUTS
+
+As between you and Kumiho, Kumiho claims no ownership of your Outputs. You
+may use Outputs for personal or commercial purposes. You are responsible for
+ensuring that your inputs and Outputs comply with applicable law and with the
+terms of any third-party model, API, asset, font, or service used through the
+Software. This section does not grant rights that a third party owns.
+
+4. RESTRICTIONS
+
+Except where applicable law does not permit a restriction, you may not:
+
+  a. publish, distribute, sublicense, sell, rent, lease, or otherwise make
+     the Software available to a third party;
+  b. operate the Software as a hosted service, service bureau, shared
+     multi-user system, white-label product, or managed service;
+  c. modify, adapt, translate, or create derivative works of the Software;
+  d. reverse engineer, decompile, disassemble, or otherwise attempt to derive
+     non-public source code, protocols, credentials, or security mechanisms;
+  e. bypass or interfere with authentication, entitlement, update, metering,
+     safety, or other technical restrictions; or
+  f. remove or alter copyright, trademark, attribution, or license notices.
+
+You may not use the names "Kumiho" or "9miho" or their logos to imply
+endorsement or affiliation without written permission.
+
+5. SOURCE ACCESS AND CONTRIBUTIONS
+
+Possession of source code does not grant any right beyond this license.
+Authorized development, evaluation, or contribution access may be governed
+by a separate written agreement. Kumiho may accept, reject, or condition any
+proposed contribution and may distribute accepted contributions as part of
+the proprietary Software.
+
+6. THIRD-PARTY COMPONENTS
+
+Third-Party Components remain under their original licenses. A file or
+directory carrying a specific license notice is governed by that notice to
+the extent it conflicts with this license. Required attributions are provided
+in the NOTICE file and accompanying materials. Nothing in this license
+reduces rights granted directly by a Third-Party Component's license.
+
+7. CLOUD SERVICES AND EXTERNAL PROVIDERS
+
+Kumiho Cloud, team features, hosted execution, external AI providers, storage
+services, and other online services are not licensed by this document. They
+may require separate accounts, credentials, fees, and terms. This license
+does not guarantee that any external service will remain available.
+
+8. UPDATES AND SUPPORT
+
+Kumiho may change, replace, discontinue, or offer updates to the Software at
+its discretion. An update may require acceptance of new terms before use.
+This license does not include a promise of maintenance, support, compatibility,
+or any particular feature or service level.
+
+9. TERMINATION
+
+This license terminates automatically if you materially breach its terms.
+On termination you must stop using and delete all copies of the Software in
+your possession or control. Sections 3, 4, 6, 10, 11, and 12 survive
+termination. Kumiho may provide a reasonable opportunity to cure a breach,
+but is not required to do so.
+
+10. DISCLAIMER OF WARRANTIES
+
+TO THE MAXIMUM EXTENT PERMITTED BY LAW, THE SOFTWARE IS PROVIDED "AS IS" AND
+"AS AVAILABLE," WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, EXPRESS,
+IMPLIED, OR STATUTORY, INCLUDING WARRANTIES OF MERCHANTABILITY, FITNESS FOR
+A PARTICULAR PURPOSE, TITLE, NON-INFRINGEMENT, ACCURACY, AND UNINTERRUPTED OR
+ERROR-FREE OPERATION. GENERATIVE MODEL OUTPUTS MAY BE INACCURATE, UNSAFE, OR
+UNSUITABLE FOR THEIR INTENDED USE AND MUST BE REVIEWED BY THE USER.
+
+11. LIMITATION OF LIABILITY
+
+TO THE MAXIMUM EXTENT PERMITTED BY LAW, KUMIHO AND ITS LICENSORS WILL NOT BE
+LIABLE FOR INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, EXEMPLARY, OR
+PUNITIVE DAMAGES, OR FOR LOST PROFITS, REVENUE, DATA, GOODWILL, OR BUSINESS
+OPPORTUNITY, ARISING FROM OR RELATED TO THE SOFTWARE. KUMIHO'S TOTAL
+LIABILITY ARISING FROM OR RELATED TO THE SOFTWARE WILL NOT EXCEED THE AMOUNT
+YOU PAID KUMIHO FOR THE SOFTWARE DURING THE TWELVE MONTHS BEFORE THE EVENT
+GIVING RISE TO THE CLAIM. SOME JURISDICTIONS DO NOT ALLOW CERTAIN EXCLUSIONS,
+SO THESE LIMITATIONS APPLY ONLY TO THE EXTENT PERMITTED BY LAW.
+
+12. GENERAL
+
+If a provision is unenforceable, it will be enforced to the maximum extent
+permitted and the remaining provisions will continue in effect. A failure to
+enforce a provision is not a waiver. You may not assign this license without
+Kumiho's written permission. Kumiho may assign it as part of a merger,
+reorganization, sale of assets, or transfer of the Software. This document,
+together with any terms expressly incorporated into it, is the entire license
+for the Software and supersedes prior proposals or communications about its
+subject matter.
+
+This is a proprietary software license, not an open-source license. Review by
+qualified legal counsel is recommended before public release.

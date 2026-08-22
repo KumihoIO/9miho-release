@@ -1,0 +1,104 @@
+{
+  "schema": "io.kumiho.9miho.cloud-models/v1",
+  "updated": "2026-08-23",
+  "runtime": {
+    "comfyui": {
+      "repository": "https://github.com/Comfy-Org/ComfyUI.git",
+      "revision": "72865f4f27eaf5396f8f36370e0a2be3a9a090ee"
+    },
+    "custom_nodes": [
+      {
+        "id": "comfyui-ltxvideo",
+        "repository": "https://github.com/Lightricks/ComfyUI-LTXVideo.git",
+        "revision": "15d09abb5a187a8dcaea2fc31fe51ee96e6c9d0d",
+        "required_by": [
+          "ltx23-hdr"
+        ]
+      }
+    ],
+    "python_packages": {
+      "huggingface_hub": "1.7.1",
+      "kornia": "0.8.2",
+      "torch": "2.11.0+cu130",
+      "torchaudio": "2.11.0+cu130",
+      "torchvision": "0.26.0+cu130"
+    }
+  },
+  "bundles": {
+    "ltx23-hdr": {
+      "label": "LTX-2.3 SDR-to-HDR remaster",
+      "description": "Generative SDR-to-HDR remaster. Output is BT.2020 HLG Main10 plus an SDR proxy; it is not a PQ/HDR10 master.",
+      "estimated_download_bytes": 63529863760,
+      "gated": true,
+      "license_urls": [
+        "https://huggingface.co/Lightricks/LTX-2.3",
+        "https://huggingface.co/Comfy-Org/ltx-2",
+        "https://huggingface.co/Lightricks/LTX-2.3-22b-IC-LoRA-HDR"
+      ],
+      "files": [
+        "ltx23-dev",
+        "ltx23-gemma3-fp4",
+        "ltx23-distilled-lora",
+        "ltx23-hdr-ic-lora"
+      ]
+    }
+  },
+  "files": {
+    "ltx23-dev": {
+      "filename": "ltx-2.3-22b-dev.safetensors",
+      "family": "ltx23",
+      "loader_category": "checkpoints",
+      "source": {
+        "kind": "huggingface",
+        "repository": "Lightricks/LTX-2.3",
+        "revision": "6b5a83e3045eaf8e46cfa0acce512412aa2b9cce",
+        "path": "ltx-2.3-22b-dev.safetensors",
+        "gated": true
+      },
+      "size": 46149344974,
+      "sha256": "7ab7225325bc403448ea84b6db2269811a880e5118cd2ee2b6282a93d585016f"
+    },
+    "ltx23-gemma3-fp4": {
+      "filename": "gemma_3_12B_it_fp4_mixed.safetensors",
+      "family": "ltx23",
+      "loader_category": "text_encoders",
+      "source": {
+        "kind": "huggingface",
+        "repository": "Comfy-Org/ltx-2",
+        "revision": "101c239b4b64dd1b45d645365339c56e0e7df4c3",
+        "path": "split_files/text_encoders/gemma_3_12B_it_fp4_mixed.safetensors",
+        "gated": true
+      },
+      "size": 9447702218,
+      "sha256": "aaca463d11e6d8d2a4bdb0d6299214c15ef78a3f73e0ef8113d5a9d0219b3f6d"
+    },
+    "ltx23-distilled-lora": {
+      "filename": "ltx-2.3-22b-distilled-lora-384-1.1.safetensors",
+      "family": "ltx23",
+      "loader_category": "loras",
+      "source": {
+        "kind": "huggingface",
+        "repository": "Lightricks/LTX-2.3",
+        "revision": "6b5a83e3045eaf8e46cfa0acce512412aa2b9cce",
+        "path": "ltx-2.3-22b-distilled-lora-384-1.1.safetensors",
+        "gated": true
+      },
+      "size": 7605507256,
+      "sha256": "f5d4953f3386197a4b4f5abdb17616ff256171e8075c111d6e7d2dfa6e823b3a"
+    },
+    "ltx23-hdr-ic-lora": {
+      "filename": "ltx-2.3-22b-ic-lora-hdr-0.9.safetensors",
+      "family": "ltx23",
+      "loader_category": "loras",
+      "source": {
+        "kind": "huggingface",
+        "repository": "Lightricks/LTX-2.3-22b-IC-LoRA-HDR",
+        "revision": "577ab50f447358d00ba68ef204648dfe05646300",
+        "path": "ltx-2.3-22b-ic-lora-hdr-0.9.safetensors",
+        "gated": true
+      },
+      "size": 327309312,
+      "sha256": "c56bfa0f2e4461a8b2f318f494c61c5bf97f462f2220e31ece93ea7851ca871e"
+    }
+  }
+}
