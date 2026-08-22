@@ -39,3 +39,8 @@ Use is governed by NVIDIA's applicable Software License Agreement,
 Product-Specific Terms for NVIDIA AI Products, and model terms. The ComfyUI or
 GCP operator is responsible for obtaining and complying with those terms;
 9miho does not grant or sublicense NVIDIA rights.
+
+The optional official Runpod container image is based on Runpod's public
+container templates (https://github.com/runpod/containers), Copyright Runpod,
+distributed under the MIT License. The exact base image is recorded by OCI
+digest in cloud/runpod/image-build.v1.json.

@@ -5,12 +5,14 @@ on:
     paths:
       - "cloud/**"
       - ".github/workflows/cloud-kit.yml"
+      - ".github/workflows/runpod-image.yml"
       - "README.md"
   push:
     branches: [main]
     paths:
       - "cloud/**"
       - ".github/workflows/cloud-kit.yml"
+      - ".github/workflows/runpod-image.yml"
       - "README.md"
 
 permissions:
@@ -21,14 +23,15 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.12"
       - name: Python and public-boundary tests
         shell: pwsh
         run: |
-          python -m py_compile cloud/runpod/controller.py cloud/scripts/verify_comfy_hdr.py cloud/tests/test_runpod_controller.py
+          python -m py_compile cloud/runpod/controller.py cloud/scripts/verify_comfy_hdr.py cloud/scripts/validate_runpod_image_build.py cloud/tests/test_runpod_controller.py
+          python cloud/scripts/validate_runpod_image_build.py cloud/runpod/image-build.v1.json
           python -m unittest discover -s cloud/tests -v
       - name: GCP no-write plan
         shell: pwsh
@@ -54,3 +57,36 @@ jobs:
           bash -n cloud/gcp/bootstrap-vm.sh
           bash -n cloud/runpod/entrypoint.sh
           git diff --check
+
+  runpod-image-contract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3
+      - name: Resolve reviewed image inputs
+        id: lock
+        shell: bash
+        run: |
+          python cloud/scripts/validate_runpod_image_build.py \
+            cloud/runpod/image-build.v1.json --github-output "$GITHUB_OUTPUT"
+      - name: Check Dockerfile without executing or publishing it
+        shell: bash
+        env:
+          BASE_IMAGE: ${{ steps.lock.outputs.base_image }}
+          RUNTIME_URL: ${{ steps.lock.outputs.runtime_url }}
+          RUNTIME_SHA256: ${{ steps.lock.outputs.runtime_sha256 }}
+          RUNTIME_SIGNATURE_URL: ${{ steps.lock.outputs.runtime_signature_url }}
+          RUNTIME_MINISIGN_PUBLIC_KEY: ${{ steps.lock.outputs.runtime_minisign_public_key }}
+        run: |
+          docker buildx build --check --platform linux/amd64 \
+            -f cloud/runpod/Dockerfile \
+            --build-arg "BASE_IMAGE=$BASE_IMAGE" \
+            --build-arg "MIHO_RUNTIME_URL=$RUNTIME_URL" \
+            --build-arg "MIHO_RUNTIME_SHA256=$RUNTIME_SHA256" \
+            --build-arg "MIHO_RUNTIME_SIGNATURE_URL=$RUNTIME_SIGNATURE_URL" \
+            --build-arg "MIHO_MINISIGN_PUBLIC_KEY=$RUNTIME_MINISIGN_PUBLIC_KEY" \
+            .

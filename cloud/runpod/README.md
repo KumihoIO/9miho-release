@@ -1,8 +1,9 @@
 # Runpod implementation notes
 
 Status: an alpha controller bridge, Canvas lifecycle adapter, and a guarded
-Pod creation script are implemented locally. Durable request/result replay, a signed/published
-9miho Runpod image and live GPU end-to-end verification are still required
+Pod creation script are implemented locally. Durable request/result replay, a
+publicly verified official 9miho Runpod image, and live GPU end-to-end
+verification are still required
 before this path is production-ready. Do not point 9miho directly at a raw
 ComfyUI proxy URL.
 
@@ -29,16 +30,51 @@ confirms the paste, setup clears the unchanged clipboard.
 Only Kumiho's release workflow may publish runtime-containing images under the
 project license. Operators consume the official digest-pinned
 `ghcr.io/kumihoio/9miho-runpod` image; they must not rebuild and redistribute
-the proprietary 9miho runtime. The maintainer build requires an immutable signed-release Linux runtime URL and its
-published SHA-256. It refuses a moving `latest` runtime URL and verifies the
-archive before extracting it. Maintainer-only example shape:
+the proprietary 9miho runtime.
+
+The reviewed inputs live in `image-build.v1.json`: an exact 9miho runtime
+release, SHA-256, Minisign key, and a Runpod base image pinned by OCI digest.
+`validate_runpod_image_build.py` rejects moving URLs, mismatched versions,
+unknown registries, and incomplete pins. The Docker build verifies both the
+runtime SHA-256 and its Minisign signature before extraction. Release `.sig`
+assets use Tauri's Base64-wrapped Minisign format, so the build decodes the
+wrapper before asking Minisign to verify the archive.
+
+Only `.github/workflows/runpod-image.yml` publishes the official image. It is
+manual, main-only, refuses to overwrite an existing release tag, emits SBOM and
+provenance attestations, and signs the resulting digest with GitHub OIDC. For
+the current lock, a maintainer enters `PUBLISH 0.14.4-r1`. New GHCR packages
+must then be made Public by a package administrator; `verify-public` with
+`VERIFY 0.14.4-r1` proves anonymous resolution, the Sigstore workflow identity,
+and GitHub provenance before the digest is offered to users.
+
+If any signing, attestation, or visibility step fails after the registry push,
+do not delete or overwrite that tag. Increase only the `-rN` image revision in
+a reviewed manifest change and publish a new immutable tag.
+
+Equivalent maintainer-only local build shape:
 
 ```bash
 docker build -f cloud/runpod/Dockerfile . \
   --build-arg BASE_IMAGE=runpod/pytorch:<reviewed-tag>@sha256:<reviewed-base-digest> \
   --build-arg MIHO_RUNTIME_URL=https://github.com/KumihoIO/9miho-release/releases/download/9miho-vX.Y.Z/9miho-linux-x64.zip \
   --build-arg MIHO_RUNTIME_SHA256=<64-lowercase-hex> \
+  --build-arg MIHO_RUNTIME_SIGNATURE_URL=https://github.com/KumihoIO/9miho-release/releases/download/9miho-vX.Y.Z/9miho-linux-x64.zip.sig \
+  --build-arg MIHO_MINISIGN_PUBLIC_KEY='<9miho-public-key>' \
   -t ghcr.io/kumihoio/9miho-runpod:X.Y.Z
+```
+
+Consumers verify the final digest, never only the tag:
+
+```bash
+cosign verify \
+  --certificate-identity 'https://github.com/KumihoIO/9miho-release/.github/workflows/runpod-image.yml@refs/heads/main' \
+  --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' \
+  ghcr.io/kumihoio/9miho-runpod:<version>@sha256:<digest>
+
+gh attestation verify \
+  oci://ghcr.io/kumihoio/9miho-runpod@sha256:<digest> \
+  --repo KumihoIO/9miho-release
 ```
 
 The entrypoint keeps ComfyUI, its environment, model weights, generated jobs,
