@@ -1,0 +1,21 @@
+{
+  "schema": "io.kumiho.9miho.runpod-image-build/v1",
+  "image": {
+    "repository": "ghcr.io/kumihoio/9miho-runpod",
+    "version": "0.14.4-r1",
+    "platform": "linux/amd64"
+  },
+  "base": {
+    "reference": "docker.io/runpod/pytorch:1.0.3-cu1300-torch290-ubuntu2404@sha256:8540e7b8e52d082784a58caff16ea0fa8c5dafe5aab191959f1b2facbf2a881c",
+    "linux_amd64_manifest": "sha256:393d78eef4ad2b5440f2545848a1257078494604e3c3df6b98b0631de4d5f7bb",
+    "source": "https://github.com/runpod/containers"
+  },
+  "runtime": {
+    "release_tag": "9miho-v0.14.4",
+    "asset": "9miho-linux-x64.zip",
+    "url": "https://github.com/KumihoIO/9miho-release/releases/download/9miho-v0.14.4/9miho-linux-x64.zip",
+    "sha256": "4873f87838e10e645d4b77a4241cf20f6ae4d9ae6686e46934ebbc8e1917b1f5",
+    "signature_url": "https://github.com/KumihoIO/9miho-release/releases/download/9miho-v0.14.4/9miho-linux-x64.zip.sig",
+    "minisign_public_key": "RWQVYAIfinTi8U4QHo9OKjUXrg/VcKAMm9McT7PFNhjwUHwy5TUKLFys"
+  }
+}

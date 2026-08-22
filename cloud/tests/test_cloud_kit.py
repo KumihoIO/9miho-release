@@ -11,9 +11,16 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = ROOT / "scripts"
 MANIFEST = ROOT / "models" / "models.v1.json"
+IMAGE_BUILD = ROOT / "runpod" / "image-build.v1.json"
 sys.path.insert(0, str(SCRIPTS))
 
 from validate_manifest import ManifestError, load_manifest, validate_manifest  # noqa: E402
+from validate_runpod_image_build import (  # noqa: E402
+    ImageBuildError,
+    load as load_image_build,
+    validate as validate_image_build,
+    verify_base_index,
+)
 from verify_comfy_hdr import REQUIRED_NODES, verify_object_info  # noqa: E402
 
 
@@ -111,6 +118,65 @@ class InstallerTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "MihoSaveHDR"):
             verify_object_info({name: {} for name in REQUIRED_NODES - {"MihoSaveHDR"}})
         verify_object_info({name: {} for name in REQUIRED_NODES})
+
+
+class RunpodImageBuildTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.raw = json.loads(IMAGE_BUILD.read_text(encoding="utf-8"))
+
+    def test_repository_image_build_is_fully_pinned(self) -> None:
+        manifest = load_image_build(IMAGE_BUILD)
+        self.assertEqual(manifest["image"]["version"], "0.14.4-r1")
+        self.assertIn("@sha256:", manifest["base"]["reference"])
+        self.assertEqual(
+            manifest["base"]["linux_amd64_manifest"],
+            "sha256:393d78eef4ad2b5440f2545848a1257078494604e3c3df6b98b0631de4d5f7bb",
+        )
+        self.assertEqual(
+            manifest["runtime"]["sha256"],
+            "4873f87838e10e645d4b77a4241cf20f6ae4d9ae6686e46934ebbc8e1917b1f5",
+        )
+        self.assertNotIn("latest", json.dumps(manifest).lower())
+
+    def test_rejects_a_moving_or_unofficial_base_image(self) -> None:
+        broken = copy.deepcopy(self.raw)
+        broken["base"]["reference"] = "runpod/pytorch:latest"
+        with self.assertRaisesRegex(ImageBuildError, "pinned by sha256"):
+            validate_image_build(broken)
+
+    def test_rejects_runtime_and_image_version_drift(self) -> None:
+        broken = copy.deepcopy(self.raw)
+        broken["runtime"]["release_tag"] = "9miho-v0.14.2"
+        with self.assertRaisesRegex(ImageBuildError, "must match"):
+            validate_image_build(broken)
+
+    def test_rejects_a_signature_from_another_release(self) -> None:
+        broken = copy.deepcopy(self.raw)
+        broken["runtime"]["signature_url"] = broken["runtime"][
+            "signature_url"
+        ].replace("9miho-v0.14.4", "9miho-v0.14.3")
+        with self.assertRaisesRegex(ImageBuildError, "matching .sig"):
+            validate_image_build(broken)
+
+    def test_base_index_must_contain_the_pinned_linux_amd64_manifest(self) -> None:
+        manifest = validate_image_build(copy.deepcopy(self.raw))
+        digest = manifest["base"]["linux_amd64_manifest"]
+        index = {
+            "manifests": [
+                {
+                    "digest": digest,
+                    "platform": {"os": "linux", "architecture": "amd64"},
+                },
+                {
+                    "digest": "sha256:" + "f" * 64,
+                    "platform": {"os": "unknown", "architecture": "unknown"},
+                },
+            ]
+        }
+        verify_base_index(manifest, index)
+        index["manifests"][0]["platform"]["architecture"] = "arm64"
+        with self.assertRaisesRegex(ImageBuildError, "linux/amd64"):
+            verify_base_index(manifest, index)
 
 
 class PublicCloudBoundaryTests(unittest.TestCase):
@@ -244,6 +310,31 @@ class PublicCloudBoundaryTests(unittest.TestCase):
         )
         runpod_setup = (ROOT / "runpod" / "setup.ps1").read_text(encoding="utf-8")
         self.assertIn("MIHO_MAX_RUNTIME_SECONDS", runpod_setup)
+
+    def test_runpod_image_release_is_signed_attested_and_immutable(self) -> None:
+        dockerfile = (ROOT / "runpod" / "Dockerfile").read_text(encoding="utf-8")
+        workflow = (ROOT.parent / ".github" / "workflows" / "runpod-image.yml").read_text(
+            encoding="utf-8"
+        )
+        image_build = load_image_build(IMAGE_BUILD)
+        self.assertIn(f"ARG BASE_IMAGE={image_build['base']['reference']}", dockerfile)
+        dockerignore = (ROOT.parent / ".dockerignore").read_text(encoding="utf-8")
+        self.assertEqual(
+            dockerignore.splitlines(), ["**", "!cloud/**", "!LICENSE", "!NOTICE"]
+        )
+        self.assertIn("COPY LICENSE NOTICE /opt/9miho-cloud/", dockerfile)
+        self.assertIn("MIHO_RUNTIME_SIGNATURE_URL", dockerfile)
+        self.assertIn("base64 -d", dockerfile)
+        self.assertIn("minisign -Vm", dockerfile)
+        self.assertIn("workflow_dispatch:", workflow)
+        self.assertNotIn("pull_request:", workflow)
+        self.assertIn("github.ref == 'refs/heads/main'", workflow)
+        self.assertIn("already exists; immutable release tags", workflow)
+        self.assertIn("cosign sign --yes", workflow)
+        self.assertIn("actions/attest@1e69f48", workflow)
+        self.assertIn("verify-public", workflow)
+        self.assertIn("gh attestation verify", workflow)
+        self.assertNotRegex(workflow, r"uses:\s+[^\s]+@(v\d+|main|master)\s*$")
 
     def test_generated_python_is_ignored(self) -> None:
         ignore = (ROOT.parent / ".gitignore").read_text(encoding="utf-8")
