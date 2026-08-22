@@ -1,0 +1,7 @@
+.tmp/
+*.local.json
+*.tfstate
+*.tfstate.*
+.terraform/
+__pycache__/
+*.pyc

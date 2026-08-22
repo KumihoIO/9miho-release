@@ -1,0 +1,1985 @@
+{
+  "id": "0b676e1f-14c3-58cf-b90e-41bb69c39099",
+  "revision": 0,
+  "last_node_id": -1,
+  "last_link_id": 0,
+  "nodes": [
+    {
+      "id": -1,
+      "type": "e0354fcb-2875-54d5-8957-56f70e53c54f",
+      "pos": [
+        0,
+        0
+      ],
+      "size": [
+        430,
+        220
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "source",
+          "type": "VIDEO",
+          "link": null,
+          "slot_index": 0
+        }
+      ],
+      "outputs": [
+        {
+          "name": "hdr_linear",
+          "type": "IMAGE",
+          "links": null,
+          "slot_index": 0
+        },
+        {
+          "name": "sdr_preview",
+          "type": "IMAGE",
+          "links": null,
+          "slot_index": 1
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": null,
+          "slot_index": 2
+        },
+        {
+          "name": "fps",
+          "type": "FLOAT",
+          "links": null,
+          "slot_index": 3
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "9miho SDR to HDR",
+        "proxyWidgets": []
+      },
+      "widgets_values": []
+    }
+  ],
+  "links": [],
+  "groups": [],
+  "definitions": {
+    "subgraphs": [
+      {
+        "id": "e0354fcb-2875-54d5-8957-56f70e53c54f",
+        "version": 1,
+        "state": {
+          "lastGroupId": 0,
+          "lastNodeId": 0,
+          "lastLinkId": 41,
+          "lastRerouteId": 0
+        },
+        "revision": 0,
+        "config": {},
+        "name": "9miho SDR to HDR",
+        "description": "Generative LTX-2.3 SDR-to-HDR remaster. Returns scene-linear HDR, an SDR preview, source audio and source fps.",
+        "inputNode": {
+          "id": -10,
+          "bounding": [
+            -1080,
+            680,
+            130,
+            80
+          ]
+        },
+        "outputNode": {
+          "id": -20,
+          "bounding": [
+            2740,
+            120,
+            130,
+            140
+          ]
+        },
+        "inputs": [
+          {
+            "id": "d2836a59-476f-5ebb-980c-8bb410410aa5",
+            "name": "source",
+            "type": "VIDEO",
+            "linkIds": [
+              1
+            ],
+            "label": "SDR source",
+            "pos": [
+              -970,
+              710
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "id": "49f82a82-d8a8-5407-891d-f0646f067b4e",
+            "name": "hdr_linear",
+            "type": "IMAGE",
+            "linkIds": [
+              38
+            ],
+            "pos": [
+              2630,
+              150
+            ]
+          },
+          {
+            "id": "e44c60d6-22d7-585e-9c9b-8c06eb69dcf9",
+            "name": "sdr_preview",
+            "type": "IMAGE",
+            "linkIds": [
+              39
+            ],
+            "pos": [
+              2630,
+              174
+            ]
+          },
+          {
+            "id": "0a7cfb9d-0bfe-5564-bd0b-2858f195a648",
+            "name": "audio",
+            "type": "AUDIO",
+            "linkIds": [
+              40
+            ],
+            "pos": [
+              2630,
+              198
+            ]
+          },
+          {
+            "id": "2baa9984-81b5-5720-a6cd-66b4648b711a",
+            "name": "fps",
+            "type": "FLOAT",
+            "linkIds": [
+              41
+            ],
+            "pos": [
+              2630,
+              222
+            ]
+          }
+        ],
+        "widgets": [],
+        "nodes": [
+          {
+            "id": "hdr_preflight",
+            "type": "MihoValidateHDRVideo",
+            "pos": [
+              -900,
+              700
+            ],
+            "size": [
+              300,
+              140
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "video",
+                "type": "VIDEO",
+                "link": 1,
+                "slot_index": 0
+              },
+              {
+                "name": "max_frames",
+                "type": "INT",
+                "link": null,
+                "slot_index": 1,
+                "widget": {
+                  "name": "max_frames"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "name": "video",
+                "type": "VIDEO",
+                "links": [
+                  2
+                ],
+                "slot_index": 0
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "MihoValidateHDRVideo"
+            },
+            "widgets_values": [
+              161
+            ]
+          },
+          {
+            "id": "hdr_parts",
+            "type": "GetVideoComponents",
+            "pos": [
+              -540,
+              700
+            ],
+            "size": [
+              300,
+              140
+            ],
+            "flags": {},
+            "order": 1,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "video",
+                "type": "VIDEO",
+                "link": 2,
+                "slot_index": 0
+              }
+            ],
+            "outputs": [
+              {
+                "name": "images",
+                "type": "IMAGE",
+                "links": [
+                  3
+                ],
+                "slot_index": 0
+              },
+              {
+                "name": "audio",
+                "type": "AUDIO",
+                "links": [
+                  40
+                ],
+                "slot_index": 1
+              },
+              {
+                "name": "fps",
+                "type": "FLOAT",
+                "links": [
+                  10,
+                  41
+                ],
+                "slot_index": 2
+              },
+              {
+                "name": "bit_depth",
+                "type": "INT",
+                "links": null,
+                "slot_index": 3
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "GetVideoComponents",
+              "cnr_id": "comfy-core",
+              "ver": "0.33.1"
+            },
+            "widgets_values": []
+          },
+          {
+            "id": "hdr_prepare",
+            "type": "MihoPrepareHDRVideo",
+            "pos": [
+              -180,
+              700
+            ],
+            "size": [
+              300,
+              140
+            ],
+            "flags": {},
+            "order": 2,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "images",
+                "type": "IMAGE",
+                "link": 3,
+                "slot_index": 0
+              },
+              {
+                "name": "max_short_edge",
+                "type": "INT",
+                "link": null,
+                "slot_index": 1,
+                "widget": {
+                  "name": "max_short_edge"
+                }
+              },
+              {
+                "name": "max_frames",
+                "type": "INT",
+                "link": null,
+                "slot_index": 2,
+                "widget": {
+                  "name": "max_frames"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "name": "images",
+                "type": "IMAGE",
+                "links": [
+                  18
+                ],
+                "slot_index": 0
+              },
+              {
+                "name": "width",
+                "type": "INT",
+                "links": [
+                  11
+                ],
+                "slot_index": 1
+              },
+              {
+                "name": "height",
+                "type": "INT",
+                "links": [
+                  12
+                ],
+                "slot_index": 2
+              },
+              {
+                "name": "length",
+                "type": "INT",
+                "links": [
+                  13
+                ],
+                "slot_index": 3
+              },
+              {
+                "name": "source_length",
+                "type": "INT",
+                "links": [
+                  35,
+                  37
+                ],
+                "slot_index": 4
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "MihoPrepareHDRVideo"
+            },
+            "widgets_values": [
+              704,
+              161
+            ]
+          },
+          {
+            "id": "hdr_checkpoint",
+            "type": "CheckpointLoaderSimple",
+            "pos": [
+              -900,
+              -200
+            ],
+            "size": [
+              300,
+              140
+            ],
+            "flags": {},
+            "order": 3,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "ckpt_name",
+                "type": "COMBO",
+                "link": null,
+                "slot_index": 0,
+                "widget": {
+                  "name": "ckpt_name"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "name": "MODEL",
+                "type": "MODEL",
+                "links": [
+                  4
+                ],
+                "slot_index": 0
+              },
+              {
+                "name": "CLIP",
+                "type": "CLIP",
+                "links": null,
+                "slot_index": 1
+              },
+              {
+                "name": "VAE",
+                "type": "VAE",
+                "links": [
+                  16,
+                  32
+                ],
+                "slot_index": 2
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "CheckpointLoaderSimple",
+              "cnr_id": "comfy-core",
+              "ver": "0.33.1"
+            },
+            "widgets_values": [
+              "ltx-2.3-22b-dev.safetensors"
+            ]
+          },
+          {
+            "id": "hdr_distill",
+            "type": "LTXICLoRALoaderModelOnly",
+            "pos": [
+              -540,
+              -200
+            ],
+            "size": [
+              300,
+              140
+            ],
+            "flags": {},
+            "order": 4,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "model",
+                "type": "MODEL",
+                "link": 4,
+                "slot_index": 0
+              },
+              {
+                "name": "lora_name",
+                "type": "COMBO",
+                "link": null,
+                "slot_index": 1,
+                "widget": {
+                  "name": "lora_name"
+                }
+              },
+              {
+                "name": "strength_model",
+                "type": "FLOAT",
+                "link": null,
+                "slot_index": 2,
+                "widget": {
+                  "name": "strength_model"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "name": "model",
+                "type": "MODEL",
+                "links": [
+                  5
+                ],
+                "slot_index": 0
+              },
+              {
+                "name": "latent_downscale_factor",
+                "type": "FLOAT",
+                "links": null,
+                "slot_index": 1
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "LTXICLoRALoaderModelOnly",
+              "cnr_id": "ComfyUI-LTXVideo",
+              "ver": "15d09abb5a187a8dcaea2fc31fe51ee96e6c9d0d"
+            },
+            "widgets_values": [
+              "ltx-2.3-22b-distilled-lora-384-1.1.safetensors",
+              0.5
+            ]
+          },
+          {
+            "id": "hdr_lora",
+            "type": "LTXICLoRALoaderModelOnly",
+            "pos": [
+              -180,
+              -200
+            ],
+            "size": [
+              300,
+              140
+            ],
+            "flags": {},
+            "order": 5,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "model",
+                "type": "MODEL",
+                "link": 5,
+                "slot_index": 0
+              },
+              {
+                "name": "lora_name",
+                "type": "COMBO",
+                "link": null,
+                "slot_index": 1,
+                "widget": {
+                  "name": "lora_name"
+                }
+              },
+              {
+                "name": "strength_model",
+                "type": "FLOAT",
+                "link": null,
+                "slot_index": 2,
+                "widget": {
+                  "name": "strength_model"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "name": "model",
+                "type": "MODEL",
+                "links": [
+                  20
+                ],
+                "slot_index": 0
+              },
+              {
+                "name": "latent_downscale_factor",
+                "type": "FLOAT",
+                "links": [
+                  19
+                ],
+                "slot_index": 1
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "LTXICLoRALoaderModelOnly",
+              "cnr_id": "ComfyUI-LTXVideo",
+              "ver": "15d09abb5a187a8dcaea2fc31fe51ee96e6c9d0d"
+            },
+            "widgets_values": [
+              "ltx-2.3-22b-ic-lora-hdr-0.9.safetensors",
+              1.0
+            ]
+          },
+          {
+            "id": "hdr_text",
+            "type": "LTXAVTextEncoderLoader",
+            "pos": [
+              -900,
+              120
+            ],
+            "size": [
+              300,
+              140
+            ],
+            "flags": {},
+            "order": 6,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "text_encoder",
+                "type": "COMBO",
+                "link": null,
+                "slot_index": 0,
+                "widget": {
+                  "name": "text_encoder"
+                }
+              },
+              {
+                "name": "ckpt_name",
+                "type": "COMBO",
+                "link": null,
+                "slot_index": 1,
+                "widget": {
+                  "name": "ckpt_name"
+                }
+              },
+              {
+                "name": "device",
+                "type": "COMBO",
+                "link": null,
+                "slot_index": 2,
+                "widget": {
+                  "name": "device"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "name": "CLIP",
+                "type": "CLIP",
+                "links": [
+                  6,
+                  7
+                ],
+                "slot_index": 0
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "LTXAVTextEncoderLoader",
+              "cnr_id": "comfy-core",
+              "ver": "0.33.1"
+            },
+            "widgets_values": [
+              "gemma_3_12B_it_fp4_mixed.safetensors",
+              "ltx-2.3-22b-dev.safetensors",
+              "default"
+            ]
+          },
+          {
+            "id": "hdr_positive",
+            "type": "CLIPTextEncode",
+            "pos": [
+              -540,
+              80
+            ],
+            "size": [
+              330,
+              180
+            ],
+            "flags": {},
+            "order": 7,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "clip",
+                "type": "CLIP",
+                "link": 6,
+                "slot_index": 0
+              },
+              {
+                "name": "text",
+                "type": "STRING",
+                "link": null,
+                "slot_index": 1,
+                "widget": {
+                  "name": "text"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "name": "CONDITIONING",
+                "type": "CONDITIONING",
+                "links": [
+                  8
+                ],
+                "slot_index": 0
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "CLIPTextEncode",
+              "cnr_id": "comfy-core",
+              "ver": "0.33.1"
+            },
+            "widgets_values": [
+              "HDR footage"
+            ]
+          },
+          {
+            "id": "hdr_negative",
+            "type": "CLIPTextEncode",
+            "pos": [
+              -540,
+              300
+            ],
+            "size": [
+              330,
+              180
+            ],
+            "flags": {},
+            "order": 8,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "clip",
+                "type": "CLIP",
+                "link": 7,
+                "slot_index": 0
+              },
+              {
+                "name": "text",
+                "type": "STRING",
+                "link": null,
+                "slot_index": 1,
+                "widget": {
+                  "name": "text"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "name": "CONDITIONING",
+                "type": "CONDITIONING",
+                "links": [
+                  9
+                ],
+                "slot_index": 0
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "CLIPTextEncode",
+              "cnr_id": "comfy-core",
+              "ver": "0.33.1"
+            },
+            "widgets_values": [
+              "pc game, console game, video game, ugly, still, static, slow"
+            ]
+          },
+          {
+            "id": "hdr_conditioning",
+            "type": "LTXVConditioning",
+            "pos": [
+              -180,
+              160
+            ],
+            "size": [
+              300,
+              140
+            ],
+            "flags": {},
+            "order": 9,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "positive",
+                "type": "CONDITIONING",
+                "link": 8,
+                "slot_index": 0
+              },
+              {
+                "name": "negative",
+                "type": "CONDITIONING",
+                "link": 9,
+                "slot_index": 1
+              },
+              {
+                "name": "frame_rate",
+                "type": "FLOAT",
+                "link": 10,
+                "slot_index": 2,
+                "widget": {
+                  "name": "frame_rate"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "name": "positive",
+                "type": "CONDITIONING",
+                "links": [
+                  14
+                ],
+                "slot_index": 0
+              },
+              {
+                "name": "negative",
+                "type": "CONDITIONING",
+                "links": [
+                  15
+                ],
+                "slot_index": 1
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "LTXVConditioning",
+              "cnr_id": "comfy-core",
+              "ver": "0.33.1"
+            },
+            "widgets_values": [
+              30.0
+            ]
+          },
+          {
+            "id": "hdr_latent",
+            "type": "EmptyLTXVLatentVideo",
+            "pos": [
+              180,
+              700
+            ],
+            "size": [
+              300,
+              140
+            ],
+            "flags": {},
+            "order": 10,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "width",
+                "type": "INT",
+                "link": 11,
+                "slot_index": 0,
+                "widget": {
+                  "name": "width"
+                }
+              },
+              {
+                "name": "height",
+                "type": "INT",
+                "link": 12,
+                "slot_index": 1,
+                "widget": {
+                  "name": "height"
+                }
+              },
+              {
+                "name": "length",
+                "type": "INT",
+                "link": 13,
+                "slot_index": 2,
+                "widget": {
+                  "name": "length"
+                }
+              },
+              {
+                "name": "batch_size",
+                "type": "INT",
+                "link": null,
+                "slot_index": 3,
+                "widget": {
+                  "name": "batch_size"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "name": "LATENT",
+                "type": "LATENT",
+                "links": [
+                  17
+                ],
+                "slot_index": 0
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "EmptyLTXVLatentVideo",
+              "cnr_id": "comfy-core",
+              "ver": "0.33.1"
+            },
+            "widgets_values": [
+              704,
+              704,
+              161,
+              1
+            ]
+          },
+          {
+            "id": "hdr_guide",
+            "type": "LTXAddVideoICLoRAGuide",
+            "pos": [
+              540,
+              460
+            ],
+            "size": [
+              340,
+              260
+            ],
+            "flags": {},
+            "order": 11,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "positive",
+                "type": "CONDITIONING",
+                "link": 14,
+                "slot_index": 0
+              },
+              {
+                "name": "negative",
+                "type": "CONDITIONING",
+                "link": 15,
+                "slot_index": 1
+              },
+              {
+                "name": "vae",
+                "type": "VAE",
+                "link": 16,
+                "slot_index": 2
+              },
+              {
+                "name": "latent",
+                "type": "LATENT",
+                "link": 17,
+                "slot_index": 3
+              },
+              {
+                "name": "image",
+                "type": "IMAGE",
+                "link": 18,
+                "slot_index": 4
+              },
+              {
+                "name": "frame_idx",
+                "type": "INT",
+                "link": null,
+                "slot_index": 5,
+                "widget": {
+                  "name": "frame_idx"
+                }
+              },
+              {
+                "name": "strength",
+                "type": "FLOAT",
+                "link": null,
+                "slot_index": 6,
+                "widget": {
+                  "name": "strength"
+                }
+              },
+              {
+                "name": "latent_downscale_factor",
+                "type": "FLOAT",
+                "link": 19,
+                "slot_index": 7,
+                "widget": {
+                  "name": "latent_downscale_factor"
+                }
+              },
+              {
+                "name": "crop",
+                "type": "COMBO",
+                "link": null,
+                "slot_index": 8,
+                "widget": {
+                  "name": "crop"
+                }
+              },
+              {
+                "name": "use_tiled_encode",
+                "type": "BOOLEAN",
+                "link": null,
+                "slot_index": 9,
+                "widget": {
+                  "name": "use_tiled_encode"
+                }
+              },
+              {
+                "name": "tile_size",
+                "type": "INT",
+                "link": null,
+                "slot_index": 10,
+                "widget": {
+                  "name": "tile_size"
+                }
+              },
+              {
+                "name": "tile_overlap",
+                "type": "INT",
+                "link": null,
+                "slot_index": 11,
+                "widget": {
+                  "name": "tile_overlap"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "name": "positive",
+                "type": "CONDITIONING",
+                "links": [
+                  21,
+                  28
+                ],
+                "slot_index": 0
+              },
+              {
+                "name": "negative",
+                "type": "CONDITIONING",
+                "links": [
+                  22,
+                  29
+                ],
+                "slot_index": 1
+              },
+              {
+                "name": "latent",
+                "type": "LATENT",
+                "links": [
+                  27
+                ],
+                "slot_index": 2
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "LTXAddVideoICLoRAGuide",
+              "cnr_id": "ComfyUI-LTXVideo",
+              "ver": "15d09abb5a187a8dcaea2fc31fe51ee96e6c9d0d"
+            },
+            "widgets_values": [
+              0,
+              1.0,
+              1.0,
+              "disabled",
+              false,
+              256,
+              64
+            ]
+          },
+          {
+            "id": "hdr_sampler",
+            "type": "KSamplerSelect",
+            "pos": [
+              180,
+              -180
+            ],
+            "size": [
+              300,
+              140
+            ],
+            "flags": {},
+            "order": 12,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "sampler_name",
+                "type": "COMBO",
+                "link": null,
+                "slot_index": 0,
+                "widget": {
+                  "name": "sampler_name"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "name": "SAMPLER",
+                "type": "SAMPLER",
+                "links": [
+                  25
+                ],
+                "slot_index": 0
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "KSamplerSelect",
+              "cnr_id": "comfy-core",
+              "ver": "0.33.1"
+            },
+            "widgets_values": [
+              "euler_ancestral"
+            ]
+          },
+          {
+            "id": "hdr_sigmas",
+            "type": "ManualSigmas",
+            "pos": [
+              180,
+              40
+            ],
+            "size": [
+              330,
+              160
+            ],
+            "flags": {},
+            "order": 13,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "sigmas",
+                "type": "STRING",
+                "link": null,
+                "slot_index": 0,
+                "widget": {
+                  "name": "sigmas"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "name": "SIGMAS",
+                "type": "SIGMAS",
+                "links": [
+                  26
+                ],
+                "slot_index": 0
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "ManualSigmas",
+              "cnr_id": "comfy-core",
+              "ver": "0.33.1"
+            },
+            "widgets_values": [
+              "1., 0.99375, 0.9875, 0.98125, 0.975, 0.909375, 0.725, 0.421875, 0.0"
+            ]
+          },
+          {
+            "id": "hdr_noise",
+            "type": "RandomNoise",
+            "pos": [
+              180,
+              260
+            ],
+            "size": [
+              300,
+              140
+            ],
+            "flags": {},
+            "order": 14,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "noise_seed",
+                "type": "INT",
+                "link": null,
+                "slot_index": 0,
+                "widget": {
+                  "name": "noise_seed"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "name": "NOISE",
+                "type": "NOISE",
+                "links": [
+                  23
+                ],
+                "slot_index": 0
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "RandomNoise",
+              "cnr_id": "comfy-core",
+              "ver": "0.33.1"
+            },
+            "widgets_values": [
+              42,
+              "fixed"
+            ]
+          },
+          {
+            "id": "hdr_guider",
+            "type": "CFGGuider",
+            "pos": [
+              540,
+              80
+            ],
+            "size": [
+              300,
+              140
+            ],
+            "flags": {},
+            "order": 15,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "model",
+                "type": "MODEL",
+                "link": 20,
+                "slot_index": 0
+              },
+              {
+                "name": "positive",
+                "type": "CONDITIONING",
+                "link": 21,
+                "slot_index": 1
+              },
+              {
+                "name": "negative",
+                "type": "CONDITIONING",
+                "link": 22,
+                "slot_index": 2
+              },
+              {
+                "name": "cfg",
+                "type": "FLOAT",
+                "link": null,
+                "slot_index": 3,
+                "widget": {
+                  "name": "cfg"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "name": "GUIDER",
+                "type": "GUIDER",
+                "links": [
+                  24
+                ],
+                "slot_index": 0
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "CFGGuider",
+              "cnr_id": "comfy-core",
+              "ver": "0.33.1"
+            },
+            "widgets_values": [
+              1.0
+            ]
+          },
+          {
+            "id": "hdr_sample",
+            "type": "SamplerCustomAdvanced",
+            "pos": [
+              920,
+              160
+            ],
+            "size": [
+              300,
+              140
+            ],
+            "flags": {},
+            "order": 16,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "noise",
+                "type": "NOISE",
+                "link": 23,
+                "slot_index": 0
+              },
+              {
+                "name": "guider",
+                "type": "GUIDER",
+                "link": 24,
+                "slot_index": 1
+              },
+              {
+                "name": "sampler",
+                "type": "SAMPLER",
+                "link": 25,
+                "slot_index": 2
+              },
+              {
+                "name": "sigmas",
+                "type": "SIGMAS",
+                "link": 26,
+                "slot_index": 3
+              },
+              {
+                "name": "latent_image",
+                "type": "LATENT",
+                "link": 27,
+                "slot_index": 4
+              }
+            ],
+            "outputs": [
+              {
+                "name": "output",
+                "type": "LATENT",
+                "links": [
+                  30
+                ],
+                "slot_index": 0
+              },
+              {
+                "name": "denoised_output",
+                "type": "LATENT",
+                "links": null,
+                "slot_index": 1
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "SamplerCustomAdvanced",
+              "cnr_id": "comfy-core",
+              "ver": "0.33.1"
+            },
+            "widgets_values": []
+          },
+          {
+            "id": "hdr_crop",
+            "type": "LTXVCropGuides",
+            "pos": [
+              1280,
+              160
+            ],
+            "size": [
+              300,
+              140
+            ],
+            "flags": {},
+            "order": 17,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "positive",
+                "type": "CONDITIONING",
+                "link": 28,
+                "slot_index": 0
+              },
+              {
+                "name": "negative",
+                "type": "CONDITIONING",
+                "link": 29,
+                "slot_index": 1
+              },
+              {
+                "name": "latent",
+                "type": "LATENT",
+                "link": 30,
+                "slot_index": 2
+              }
+            ],
+            "outputs": [
+              {
+                "name": "positive",
+                "type": "CONDITIONING",
+                "links": null,
+                "slot_index": 0
+              },
+              {
+                "name": "negative",
+                "type": "CONDITIONING",
+                "links": null,
+                "slot_index": 1
+              },
+              {
+                "name": "latent",
+                "type": "LATENT",
+                "links": [
+                  31
+                ],
+                "slot_index": 2
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "LTXVCropGuides",
+              "cnr_id": "comfy-core",
+              "ver": "0.33.1"
+            },
+            "widgets_values": []
+          },
+          {
+            "id": "hdr_decode",
+            "type": "VAEDecodeTiled",
+            "pos": [
+              1640,
+              160
+            ],
+            "size": [
+              300,
+              140
+            ],
+            "flags": {},
+            "order": 18,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "samples",
+                "type": "LATENT",
+                "link": 31,
+                "slot_index": 0
+              },
+              {
+                "name": "vae",
+                "type": "VAE",
+                "link": 32,
+                "slot_index": 1
+              },
+              {
+                "name": "tile_size",
+                "type": "INT",
+                "link": null,
+                "slot_index": 2,
+                "widget": {
+                  "name": "tile_size"
+                }
+              },
+              {
+                "name": "overlap",
+                "type": "INT",
+                "link": null,
+                "slot_index": 3,
+                "widget": {
+                  "name": "overlap"
+                }
+              },
+              {
+                "name": "temporal_size",
+                "type": "INT",
+                "link": null,
+                "slot_index": 4,
+                "widget": {
+                  "name": "temporal_size"
+                }
+              },
+              {
+                "name": "temporal_overlap",
+                "type": "INT",
+                "link": null,
+                "slot_index": 5,
+                "widget": {
+                  "name": "temporal_overlap"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "name": "IMAGE",
+                "type": "IMAGE",
+                "links": [
+                  33
+                ],
+                "slot_index": 0
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "VAEDecodeTiled",
+              "cnr_id": "comfy-core",
+              "ver": "0.33.1"
+            },
+            "widgets_values": [
+              768,
+              256,
+              8,
+              4
+            ]
+          },
+          {
+            "id": "hdr_post",
+            "type": "LTXVHDRDecodePostprocess",
+            "pos": [
+              2000,
+              160
+            ],
+            "size": [
+              340,
+              220
+            ],
+            "flags": {},
+            "order": 19,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "image",
+                "type": "IMAGE",
+                "link": 33,
+                "slot_index": 0
+              },
+              {
+                "name": "exposure",
+                "type": "FLOAT",
+                "link": null,
+                "slot_index": 1,
+                "widget": {
+                  "name": "exposure"
+                }
+              },
+              {
+                "name": "save_exr",
+                "type": "BOOLEAN",
+                "link": null,
+                "slot_index": 2,
+                "widget": {
+                  "name": "save_exr"
+                }
+              },
+              {
+                "name": "output_dir",
+                "type": "STRING",
+                "link": null,
+                "slot_index": 3,
+                "widget": {
+                  "name": "output_dir"
+                }
+              },
+              {
+                "name": "filename_prefix",
+                "type": "STRING",
+                "link": null,
+                "slot_index": 4,
+                "widget": {
+                  "name": "filename_prefix"
+                }
+              },
+              {
+                "name": "half_precision",
+                "type": "BOOLEAN",
+                "link": null,
+                "slot_index": 5,
+                "widget": {
+                  "name": "half_precision"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "name": "tonemapped",
+                "type": "IMAGE",
+                "links": [
+                  36
+                ],
+                "slot_index": 0
+              },
+              {
+                "name": "hdr_linear",
+                "type": "IMAGE",
+                "links": [
+                  34
+                ],
+                "slot_index": 1
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "LTXVHDRDecodePostprocess",
+              "cnr_id": "ComfyUI-LTXVideo",
+              "ver": "15d09abb5a187a8dcaea2fc31fe51ee96e6c9d0d"
+            },
+            "widgets_values": [
+              7.1,
+              false,
+              "output/unused",
+              "frame",
+              true
+            ]
+          },
+          {
+            "id": "hdr_linear_trim",
+            "type": "MihoTrimHDRVideo",
+            "pos": [
+              2380,
+              60
+            ],
+            "size": [
+              300,
+              140
+            ],
+            "flags": {},
+            "order": 20,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "images",
+                "type": "IMAGE",
+                "link": 34,
+                "slot_index": 0
+              },
+              {
+                "name": "length",
+                "type": "INT",
+                "link": 35,
+                "slot_index": 1,
+                "widget": {
+                  "name": "length"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "name": "images",
+                "type": "IMAGE",
+                "links": [
+                  38
+                ],
+                "slot_index": 0
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "MihoTrimHDRVideo"
+            },
+            "widgets_values": [
+              9
+            ]
+          },
+          {
+            "id": "hdr_proxy_trim",
+            "type": "MihoTrimHDRVideo",
+            "pos": [
+              2380,
+              360
+            ],
+            "size": [
+              300,
+              140
+            ],
+            "flags": {},
+            "order": 21,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "images",
+                "type": "IMAGE",
+                "link": 36,
+                "slot_index": 0
+              },
+              {
+                "name": "length",
+                "type": "INT",
+                "link": 37,
+                "slot_index": 1,
+                "widget": {
+                  "name": "length"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "name": "images",
+                "type": "IMAGE",
+                "links": [
+                  39
+                ],
+                "slot_index": 0
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "MihoTrimHDRVideo"
+            },
+            "widgets_values": [
+              9
+            ]
+          }
+        ],
+        "links": [
+          [
+            1,
+            -10,
+            0,
+            "hdr_preflight",
+            0,
+            "VIDEO"
+          ],
+          [
+            2,
+            "hdr_preflight",
+            0,
+            "hdr_parts",
+            0,
+            "VIDEO"
+          ],
+          [
+            3,
+            "hdr_parts",
+            0,
+            "hdr_prepare",
+            0,
+            "IMAGE"
+          ],
+          [
+            4,
+            "hdr_checkpoint",
+            0,
+            "hdr_distill",
+            0,
+            "MODEL"
+          ],
+          [
+            5,
+            "hdr_distill",
+            0,
+            "hdr_lora",
+            0,
+            "MODEL"
+          ],
+          [
+            6,
+            "hdr_text",
+            0,
+            "hdr_positive",
+            0,
+            "CLIP"
+          ],
+          [
+            7,
+            "hdr_text",
+            0,
+            "hdr_negative",
+            0,
+            "CLIP"
+          ],
+          [
+            8,
+            "hdr_positive",
+            0,
+            "hdr_conditioning",
+            0,
+            "CONDITIONING"
+          ],
+          [
+            9,
+            "hdr_negative",
+            0,
+            "hdr_conditioning",
+            1,
+            "CONDITIONING"
+          ],
+          [
+            10,
+            "hdr_parts",
+            2,
+            "hdr_conditioning",
+            2,
+            "FLOAT"
+          ],
+          [
+            11,
+            "hdr_prepare",
+            1,
+            "hdr_latent",
+            0,
+            "INT"
+          ],
+          [
+            12,
+            "hdr_prepare",
+            2,
+            "hdr_latent",
+            1,
+            "INT"
+          ],
+          [
+            13,
+            "hdr_prepare",
+            3,
+            "hdr_latent",
+            2,
+            "INT"
+          ],
+          [
+            14,
+            "hdr_conditioning",
+            0,
+            "hdr_guide",
+            0,
+            "CONDITIONING"
+          ],
+          [
+            15,
+            "hdr_conditioning",
+            1,
+            "hdr_guide",
+            1,
+            "CONDITIONING"
+          ],
+          [
+            16,
+            "hdr_checkpoint",
+            2,
+            "hdr_guide",
+            2,
+            "VAE"
+          ],
+          [
+            17,
+            "hdr_latent",
+            0,
+            "hdr_guide",
+            3,
+            "LATENT"
+          ],
+          [
+            18,
+            "hdr_prepare",
+            0,
+            "hdr_guide",
+            4,
+            "IMAGE"
+          ],
+          [
+            19,
+            "hdr_lora",
+            1,
+            "hdr_guide",
+            7,
+            "FLOAT"
+          ],
+          [
+            20,
+            "hdr_lora",
+            0,
+            "hdr_guider",
+            0,
+            "MODEL"
+          ],
+          [
+            21,
+            "hdr_guide",
+            0,
+            "hdr_guider",
+            1,
+            "CONDITIONING"
+          ],
+          [
+            22,
+            "hdr_guide",
+            1,
+            "hdr_guider",
+            2,
+            "CONDITIONING"
+          ],
+          [
+            23,
+            "hdr_noise",
+            0,
+            "hdr_sample",
+            0,
+            "NOISE"
+          ],
+          [
+            24,
+            "hdr_guider",
+            0,
+            "hdr_sample",
+            1,
+            "GUIDER"
+          ],
+          [
+            25,
+            "hdr_sampler",
+            0,
+            "hdr_sample",
+            2,
+            "SAMPLER"
+          ],
+          [
+            26,
+            "hdr_sigmas",
+            0,
+            "hdr_sample",
+            3,
+            "SIGMAS"
+          ],
+          [
+            27,
+            "hdr_guide",
+            2,
+            "hdr_sample",
+            4,
+            "LATENT"
+          ],
+          [
+            28,
+            "hdr_guide",
+            0,
+            "hdr_crop",
+            0,
+            "CONDITIONING"
+          ],
+          [
+            29,
+            "hdr_guide",
+            1,
+            "hdr_crop",
+            1,
+            "CONDITIONING"
+          ],
+          [
+            30,
+            "hdr_sample",
+            0,
+            "hdr_crop",
+            2,
+            "LATENT"
+          ],
+          [
+            31,
+            "hdr_crop",
+            2,
+            "hdr_decode",
+            0,
+            "LATENT"
+          ],
+          [
+            32,
+            "hdr_checkpoint",
+            2,
+            "hdr_decode",
+            1,
+            "VAE"
+          ],
+          [
+            33,
+            "hdr_decode",
+            0,
+            "hdr_post",
+            0,
+            "IMAGE"
+          ],
+          [
+            34,
+            "hdr_post",
+            1,
+            "hdr_linear_trim",
+            0,
+            "IMAGE"
+          ],
+          [
+            35,
+            "hdr_prepare",
+            4,
+            "hdr_linear_trim",
+            1,
+            "INT"
+          ],
+          [
+            36,
+            "hdr_post",
+            0,
+            "hdr_proxy_trim",
+            0,
+            "IMAGE"
+          ],
+          [
+            37,
+            "hdr_prepare",
+            4,
+            "hdr_proxy_trim",
+            1,
+            "INT"
+          ],
+          [
+            38,
+            "hdr_linear_trim",
+            0,
+            -20,
+            0,
+            "IMAGE"
+          ],
+          [
+            39,
+            "hdr_proxy_trim",
+            0,
+            -20,
+            1,
+            "IMAGE"
+          ],
+          [
+            40,
+            "hdr_parts",
+            1,
+            -20,
+            2,
+            "AUDIO"
+          ],
+          [
+            41,
+            "hdr_parts",
+            2,
+            -20,
+            3,
+            "FLOAT"
+          ]
+        ],
+        "groups": []
+      }
+    ]
+  },
+  "config": {},
+  "extra": {
+    "frontendVersion": "1.48.7",
+    "9miho": {
+      "schema": "9miho-hdr-workflow/v1",
+      "comfy_commit": "72865f4f27eaf5396f8f36370e0a2be3a9a090ee",
+      "comfy_version": "0.33.1",
+      "frontend_version": "1.48.7",
+      "ltx_video_commit": "15d09abb5a187a8dcaea2fc31fe51ee96e6c9d0d",
+      "models": [
+        {
+          "category": "checkpoints",
+          "name": "ltx-2.3-22b-dev.safetensors"
+        },
+        {
+          "category": "text_encoders",
+          "name": "gemma_3_12B_it_fp4_mixed.safetensors"
+        },
+        {
+          "category": "loras",
+          "name": "ltx-2.3-22b-distilled-lora-384-1.1.safetensors"
+        },
+        {
+          "category": "loras",
+          "name": "ltx-2.3-22b-ic-lora-hdr-0.9.safetensors"
+        }
+      ]
+    }
+  },
+  "version": 0.4
+}

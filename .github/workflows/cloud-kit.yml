@@ -1,0 +1,56 @@
+name: Public cloud kit
+
+on:
+  pull_request:
+    paths:
+      - "cloud/**"
+      - ".github/workflows/cloud-kit.yml"
+      - "README.md"
+  push:
+    branches: [main]
+    paths:
+      - "cloud/**"
+      - ".github/workflows/cloud-kit.yml"
+      - "README.md"
+
+permissions:
+  contents: read
+
+jobs:
+  contract:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Python and public-boundary tests
+        shell: pwsh
+        run: |
+          python -m py_compile cloud/runpod/controller.py cloud/scripts/verify_comfy_hdr.py cloud/tests/test_runpod_controller.py
+          python -m unittest discover -s cloud/tests -v
+      - name: GCP no-write plan
+        shell: pwsh
+        run: |
+          pwsh -NoProfile -File cloud/gcp/setup.ps1 `
+            -ProjectId example-project `
+            -Zone asia-east1-a `
+            -CloudKitRevision aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa `
+            -PlanOnly
+          pwsh -NoProfile -File cloud/gcp/stop-vm.ps1 `
+            -ProjectId example-project -Zone asia-east1-a -PlanOnly
+          pwsh -NoProfile -File cloud/gcp/teardown.ps1 `
+            -ProjectId example-project -Zone asia-east1-a -PlanOnly
+      - name: Runpod no-write plan
+        shell: pwsh
+        run: |
+          pwsh -NoProfile -File cloud/runpod/setup.ps1 `
+            -ImageName ghcr.io/kumihoio/9miho-runpod:v0.0.0-ci@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa `
+            -PlanOnly
+      - name: Shell syntax and clean patch
+        shell: bash
+        run: |
+          bash -n cloud/gcp/bootstrap-vm.sh
+          bash -n cloud/runpod/entrypoint.sh
+          git diff --check

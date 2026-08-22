@@ -3,6 +3,9 @@
 Public, binary-only releases consumed by Kumiho Desktop's 9miho component
 updater. The 9miho source repository remains private.
 
+Repository contents are distributed under the [9miho Free Local Use License](LICENSE);
+third-party notices are listed in [NOTICE](NOTICE).
+
 Each release contains:
 
 - portable archives for Windows x64, Linux x64, macOS arm64, and macOS x64;
@@ -25,3 +28,21 @@ RWQVYAIfinTi8U4QHo9OKjUXrg/VcKAMm9McT7PFNhjwUHwy5TUKLFys
 
 Releases are produced from tested `9miho-v*` tags. Do not upload or replace
 runtime assets manually except as part of a verified release recovery.
+
+## Public cloud kit
+
+The [`cloud/`](cloud/) directory contains a credential-free deployment kit for
+running ComfyUI on rented GPU compute. It is deliberately separate from the
+signed Desktop update feed above:
+
+- no Google Cloud project, account, bucket, endpoint, API token, Hugging Face
+  token, Terraform state, or local path is committed;
+- model weights are never redistributed by this repository;
+- gated model downloads require the user to accept the publisher's terms and
+  authenticate with Hugging Face; and
+- ComfyUI is bound to the VM loopback interface and reached through an IAP/SSH
+  tunnel rather than a public unauthenticated port.
+
+The first supported bundle is the LTX-2.3 SDR-to-HDR remaster stack. The model
+manifest and installer are provider-neutral; GCP is the first infrastructure
+adapter and Runpod support is tracked in [`cloud/runpod/`](cloud/runpod/).
